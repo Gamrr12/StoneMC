@@ -112,14 +112,29 @@ class PaperPluginInstanceManager {
         } catch (IllegalArgumentException exception) {
             return null; // Return null when the plugin file is not valid / plugin type is unknown
         } catch (PluginGraphCycleException exception) {
+            io.papermc.paper.log.StonePluginErrors.kaydet(
+                "Eklenti döngüsel bağımlılık oluşturduğu için yüklenemedi: " + path,
+                exception,
+                null
+            );
             throw new InvalidPluginException("Cannot import plugin that causes cyclic dependencies!");
         } catch (Exception e) {
+            io.papermc.paper.log.StonePluginErrors.kaydet(
+                "Tekli eklenti dosyası hazırlanırken hata oluştu: " + path,
+                e,
+                null
+            );
             throw new InvalidPluginException(e);
         }
 
         try {
             runtimePluginEntrypointHandler.enter(Entrypoint.PLUGIN);
         } catch (Throwable e) {
+            io.papermc.paper.log.StonePluginErrors.kaydet(
+                "Eklenti başlatma sağlayıcısında hata oluştu: " + path,
+                e,
+                null
+            );
             throw new InvalidPluginException(e);
         }
 
@@ -134,6 +149,11 @@ class PaperPluginInstanceManager {
             DirectoryProviderSource.INSTANCE.registerProviders(runtimePluginEntrypointHandler, paths);
             runtimePluginEntrypointHandler.enter(Entrypoint.PLUGIN);
         } catch (Exception e) {
+            io.papermc.paper.log.StonePluginErrors.kaydet(
+                "PluginManager üzerinden toplu eklenti yüklenirken hata oluştu.",
+                e,
+                null
+            );
             // This should never happen, any errors that occur in this provider should instead be logged.
             this.server.getLogger().log(Level.SEVERE, "Unknown error occurred while loading plugins through PluginManager.", e);
         }
@@ -151,6 +171,11 @@ class PaperPluginInstanceManager {
             DirectoryProviderSource.INSTANCE.registerProviders(runtimePluginEntrypointHandler, files);
             runtimePluginEntrypointHandler.enter(Entrypoint.PLUGIN);
         } catch (Exception e) {
+            io.papermc.paper.log.StonePluginErrors.kaydet(
+                "PluginManager üzerinden toplu eklenti yüklenirken hata oluştu.",
+                e,
+                null
+            );
             // This should never happen, any errors that occur in this provider should instead be logged.
             this.server.getLogger().log(Level.SEVERE, "Unknown error occurred while loading plugins through PluginManager.", e);
         }
@@ -206,6 +231,11 @@ class PaperPluginInstanceManager {
             try {
                 jPlugin.setEnabled(true);
             } catch (Throwable ex) {
+                io.papermc.paper.log.StonePluginErrors.kaydet(
+                    "Eklenti etkinleştirilirken hata oluştu: " + plugin.getPluginMeta().getDisplayName(),
+                    ex,
+                    jPlugin
+                );
                 this.server.getLogger().log(Level.SEVERE, "Error occurred while enabling " + plugin.getPluginMeta().getDisplayName() + " (Is it up to date?)", ex);
                 // Paper start - Disable plugins that fail to load
                 this.server.getPluginManager().disablePlugin(jPlugin);
@@ -332,6 +362,7 @@ class PaperPluginInstanceManager {
     }
 
     private void handlePluginException(String msg, Throwable ex, Plugin plugin) {
+        io.papermc.paper.log.StonePluginErrors.kaydet(msg, ex, plugin);
         Bukkit.getServer().getLogger().log(Level.SEVERE, msg, ex);
         this.pluginManager.callEvent(new com.destroystokyo.paper.event.server.ServerExceptionEvent(new com.destroystokyo.paper.exception.ServerPluginEnableDisableException(msg, ex, plugin)));
     }

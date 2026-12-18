@@ -24,6 +24,10 @@ public final class PaperCommands {
     public static void registerCommands(final MinecraftServer server) {
         COMMANDS.put("paper", new PaperCommand("paper"));
         COMMANDS.put("mspt", new MSPTCommand("mspt"));
+        COMMANDS.put("oyuncular", new StoneCommands("oyuncular"));
+        COMMANDS.put("yardım", new StoneCommands("yardım"));
+        COMMANDS.put("sürüm", new StoneCommands("sürüm"));
+        COMMANDS.put("durdur", new StoneCommands("durdur"));
 
         COMMANDS.forEach((s, command) -> {
             server.server.getCommandMap().register(s, "Paper", command);

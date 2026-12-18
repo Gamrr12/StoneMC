@@ -1,5 +1,7 @@
 package org.bukkit.craftbukkit;
 
+import io.papermc.paper.log.StoneRecovery;
+
 import java.io.File;
 import java.io.IOException;
 import java.util.logging.Level;
@@ -201,6 +203,7 @@ public class Main {
                 System.setProperty("library.jansi.version", "Paper"); // Paper - set meaningless jansi version to prevent git builds from crashing on Windows
                 System.setProperty("jdk.console", "java.base"); // Paper - revert default console provider back to java.base so we can have our own jline
 
+                StoneRecovery.begin();
                 io.papermc.paper.PaperBootstrap.boot(options);
             } catch (Throwable t) {
                 t.printStackTrace();

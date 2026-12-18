@@ -1,6 +1,7 @@
 package org.spigotmc;
 
 import io.papermc.paper.FeatureHooks;
+import io.papermc.paper.log.StoneEmergency;
 import io.papermc.paper.configuration.GlobalConfiguration;
 import java.lang.management.ManagementFactory;
 import java.lang.management.MonitorInfo;
@@ -74,6 +75,7 @@ public class WatchdogThread extends ca.spottedleaf.moonrise.common.util.TickThre
                     continue; // Don't spam early watchdog warnings during shutdown, we'll come back to this...
                 this.lastEarlyWarning = currentTime;
                 if (isLongTimeout) {
+                    StoneEmergency.kilitlenme("Sunucu uzun süre yanıt vermedi. Watchdog kurtarma işlemini başlatıyor.");
                     logger.log(Level.SEVERE, "------------------------------");
                     logger.log(Level.SEVERE, "The server has stopped responding! This is (probably) not a Paper bug."); // Paper
                     logger.log(Level.SEVERE, "If you see a plugin in the Server thread dump below, then please report it to that author");
@@ -102,6 +104,7 @@ public class WatchdogThread extends ca.spottedleaf.moonrise.common.util.TickThre
                     }
                     // Paper end
                 } else {
+                    StoneEmergency.acil("Sunucu yanıt vermiyor. Erken Watchdog uyarısı oluşturuldu.");
                     logger.log(Level.SEVERE, "--- DO NOT REPORT THIS TO PAPER - THIS IS NOT A BUG OR A CRASH  - " + Bukkit.getServer().getVersion() + " ---");
                     logger.log(Level.SEVERE, "The server has not responded for " + (currentTime - lastTick) / 1000 + " seconds! Creating thread dump");
                 }

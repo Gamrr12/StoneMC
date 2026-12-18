@@ -230,6 +230,7 @@ public class SpigotConfig {
 
     private static void tpsCommand() {
         SpigotConfig.commands.put("tps", new TicksPerSecondCommand("tps"));
+        SpigotConfig.commands.put("durum", new TicksPerSecondCommand("durum"));
     }
 
     public static int playerSample;

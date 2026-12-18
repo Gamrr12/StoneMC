@@ -47,7 +47,11 @@ public class TicksPerSecondCommand extends Command {
         }
 
         TextComponent.Builder builder = text();
-        builder.append(text("TPS from last 1m, 5m, 15m: ", NamedTextColor.GOLD));
+        if (currentAlias.equalsIgnoreCase("durum")) {
+            builder.append(text("Son 1, 5 ve 15 dakikanın TPS değerleri: ", NamedTextColor.GOLD));
+        } else {
+            builder.append(text("TPS from last 1m, 5m, 15m: ", NamedTextColor.GOLD));
+        }
         builder.append(Component.join(JoinConfiguration.commas(true), tpsAvg));
         sender.sendMessage(builder.asComponent());
         if (args.length > 0 && args[0].equals("mem") && sender.hasPermission("bukkit.command.tpsmemory")) {
