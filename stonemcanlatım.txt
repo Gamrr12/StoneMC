@@ -1,0 +1,9 @@
+StoneMC StoneMC, PaperMC 1.21.11 tabanlı geliştirilmiş bir Minecraft sunucu yazılımıdır. 
+Kurulum Rehberi StoneMC farklı platformlarda çalıştırılabilir. Desteklenmesi Planlanan 
+Platformlar - Android / Termux - Windows PC - Linux / Ubuntu - VDS / VPS - MangoHost - Aternos 
+- Exaroton - Diğer Minecraft hosting servisleri Gereksinimler - Java 21 - StoneMC JAR dosyası 
+- Yeterli RAM ve depolama alanı Başlatma Komutu java -Xms1G -Xmx3G -jar StoneMC-1.21.11.jar 
+--nogui Önemli: Hosting platformlarında özel JAR çalıştırma desteği gerekebilir. Her 
+platformun kurulum yöntemi farklı olabilir. StoneMC — Minecraft Server Software
+GitHub: https://github.com/Gamrr12/StoneMC
+
